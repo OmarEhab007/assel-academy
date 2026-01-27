@@ -1,7 +1,8 @@
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { ArrowLeft, Building, Globe, Users, Handshake } from "lucide-react";
+import { ArrowLeft, Globe, Users, Handshake, Building } from "lucide-react";
+import { MicrosoftIcon, IbmIcon } from "@/components/icons/brand-icons";
 import {
   SiApple,
   SiAmazonwebservices,
@@ -9,6 +10,7 @@ import {
   SiMeta,
   SiCisco,
   SiOracle,
+  SiSalesforce,
 } from "react-icons/si";
 import Link from "next/link";
 
@@ -60,6 +62,30 @@ const partners = [
     icon: SiOracle,
     color: "#F80000",
     programs: ["إدارة قواعد البيانات", "تطوير Java", "البنية السحابية"],
+  },
+  {
+    name: "Microsoft",
+    category: "التقنية",
+    description: "شهادات Azure و .NET والتقنيات السحابية.",
+    icon: MicrosoftIcon,
+    color: "#00A4EF",
+    programs: ["Azure Cloud", "تطوير .NET", "Power Platform"],
+  },
+  {
+    name: "IBM",
+    category: "الذكاء الاصطناعي",
+    description: "برامج الذكاء الاصطناعي والحوسبة الكمية.",
+    icon: IbmIcon,
+    color: "#0F62FE",
+    programs: ["Watson AI", "Quantum Computing", "Cloud Pak"],
+  },
+  {
+    name: "Salesforce",
+    category: "CRM",
+    description: "شهادات إدارة علاقات العملاء والتطوير السحابي.",
+    icon: SiSalesforce,
+    color: "#00A1E0",
+    programs: ["Salesforce Admin", "Developer", "Marketing Cloud"],
   },
 ];
 

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -14,7 +15,41 @@ import {
   MessageCircle,
   Users,
   HelpCircle,
+  ArrowLeft,
 } from "lucide-react";
+
+const locations = [
+  {
+    city: "الرياض",
+    address: "حرم جامعة الأميرة نورة بنت عبدالرحمن",
+    area: "حي النرجس",
+    postal: "13415",
+    phone: "+966 11 123 4567",
+    email: "riyadh@aseel.edu.sa",
+    mapUrl: "https://maps.google.com/?q=Princess+Nourah+University+Riyadh",
+    isMain: true,
+  },
+  {
+    city: "جدة",
+    address: "طريق الملك عبدالله",
+    area: "حي الروضة",
+    postal: "23536",
+    phone: "+966 12 234 5678",
+    email: "jeddah@aseel.edu.sa",
+    mapUrl: "https://maps.google.com/?q=Jeddah+Saudi+Arabia",
+    isMain: false,
+  },
+  {
+    city: "الدمام",
+    address: "شارع الأمير محمد بن فهد",
+    area: "حي الفيصلية",
+    postal: "32274",
+    phone: "+966 13 345 6789",
+    email: "dammam@aseel.edu.sa",
+    mapUrl: "https://maps.google.com/?q=Dammam+Saudi+Arabia",
+    isMain: false,
+  },
+];
 
 const contactInfo = [
   {
@@ -239,6 +274,164 @@ export default function ContactPage() {
                 </div>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Locations */}
+      <section className="py-20 bg-slate-50">
+        <div className="container mx-auto px-4">
+          <div className="text-center max-w-3xl mx-auto mb-16">
+            <h2 className="text-3xl md:text-4xl font-bold mb-4">
+              مواقعنا
+            </h2>
+            <p className="text-lg text-muted-foreground">
+              نحن موجودون في ثلاث مدن رئيسية في المملكة لخدمتك بشكل أفضل.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-6">
+            {locations.map((location, index) => (
+              <Card key={index} className={location.isMain ? "ring-2 ring-primary" : ""}>
+                <CardHeader>
+                  {location.isMain && (
+                    <Badge variant="default" className="w-fit mb-2">
+                      المقر الرئيسي
+                    </Badge>
+                  )}
+                  <CardTitle className="flex items-center gap-2">
+                    <MapPin className="w-5 h-5 text-primary" />
+                    {location.city}
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-3">
+                  <div>
+                    <div className="font-medium text-sm mb-1">{location.address}</div>
+                    <div className="text-sm text-muted-foreground">
+                      {location.area}
+                    </div>
+                    <div className="text-sm text-muted-foreground">
+                      الرمز البريدي: {location.postal}
+                    </div>
+                  </div>
+
+                  <div className="pt-3 border-t space-y-2">
+                    <div className="flex items-center gap-2 text-sm">
+                      <Phone className="w-4 h-4 text-muted-foreground" />
+                      <a href={`tel:${location.phone}`} className="hover:text-primary">
+                        {location.phone}
+                      </a>
+                    </div>
+                    <div className="flex items-center gap-2 text-sm">
+                      <Mail className="w-4 h-4 text-muted-foreground" />
+                      <a href={`mailto:${location.email}`} className="hover:text-primary">
+                        {location.email}
+                      </a>
+                    </div>
+                  </div>
+
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    className="w-full mt-4"
+                    asChild
+                  >
+                    <a
+                      href={location.mapUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <MapPin className="w-4 h-4 ml-2" />
+                      عرض على الخريطة
+                    </a>
+                  </Button>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ Section */}
+      <section className="py-20 bg-white">
+        <div className="container mx-auto px-4">
+          <div className="text-center max-w-3xl mx-auto mb-16">
+            <h2 className="text-3xl md:text-4xl font-bold mb-4">
+              أسئلة شائعة
+            </h2>
+            <p className="text-lg text-muted-foreground">
+              هل لديك سؤال؟ راجع الأسئلة الشائعة أو تواصل معنا مباشرة.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-6 max-w-5xl mx-auto">
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-lg">
+                  كيف يمكنني التسجيل في معسكر تدريبي؟
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-sm text-muted-foreground">
+                  يمكنك التسجيل مباشرة من خلال صفحة المعسكرات التدريبية أو التواصل مع
+                  فريق القبول عبر البريد الإلكتروني أو الهاتف.
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-lg">
+                  هل تقدمون خيارات تمويل أو تقسيط؟
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-sm text-muted-foreground">
+                  نعم، نوفر خيارات تقسيط مرنة من خلال شركائنا الماليين. تواصل معنا
+                  للمزيد من التفاصيل.
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-lg">
+                  ما هي متطلبات القبول في البرامج؟
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-sm text-muted-foreground">
+                  المتطلبات تختلف حسب البرنامج. بشكل عام نطلب شهادة ثانوية أو
+                  مؤهل معادل، واختبار تحديد مستوى للبرامج المتقدمة.
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-lg">
+                  هل الشهادات معتمدة دولياً؟
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-sm text-muted-foreground">
+                  نعم، شهاداتنا معتمدة من شركائنا العالميين مثل AWS و Google و Apple
+                  ومعترف بها في جميع أنحاء العالم.
+                </p>
+              </CardContent>
+            </Card>
+          </div>
+
+          <div className="text-center mt-12">
+            <p className="text-muted-foreground mb-4">
+              لم تجد إجابة لسؤالك؟
+            </p>
+            <Button size="lg" asChild>
+              <Link href="/faq">
+                عرض جميع الأسئلة الشائعة
+                <ArrowLeft className="w-5 h-5 mr-2" />
+              </Link>
+            </Button>
           </div>
         </div>
       </section>

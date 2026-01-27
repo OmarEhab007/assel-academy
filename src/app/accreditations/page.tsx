@@ -1,12 +1,14 @@
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Award, CheckCircle, Shield, Globe } from "lucide-react";
+import { MicrosoftIcon, IbmIcon } from "@/components/icons/brand-icons";
 import {
   SiApple,
   SiAmazonwebservices,
   SiGoogle,
   SiCisco,
   SiOracle,
+  SiMeta,
 } from "react-icons/si";
 
 const accreditations = [
@@ -39,6 +41,9 @@ const certifications = [
   { name: "مزود تدريب معتمد من Apple", icon: SiApple, color: "#000000" },
   { name: "أكاديمية Cisco للشبكات", icon: SiCisco, color: "#1BA0D7" },
   { name: "شريك جامعة Oracle", icon: SiOracle, color: "#F80000" },
+  { name: "شريك تعليمي من Microsoft", icon: MicrosoftIcon, color: "#00A4EF" },
+  { name: "شريك أكاديمي من IBM", icon: IbmIcon, color: "#0F62FE" },
+  { name: "شريك تطوير من Meta", icon: SiMeta, color: "#0081FB" },
 ];
 
 const qualityStandards = [
@@ -130,7 +135,7 @@ export default function AccreditationsPage() {
             </p>
           </div>
 
-          <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
+          <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
             {certifications.map((cert, index) => (
               <Card key={index} className="text-center hover:shadow-lg transition-shadow">
                 <CardContent className="pt-6">

@@ -14,15 +14,11 @@ import {
   ArrowLeft,
   Glasses,
   Gamepad2,
-  Palette,
-  Code,
   CheckCircle,
   Calendar,
-  Users,
   Rocket,
   Smartphone,
   Box,
-  Zap,
 } from "lucide-react";
 import Link from "next/link";
 import {
@@ -223,7 +219,9 @@ export default function MetaverseAcademyPage() {
       <section className="bg-gradient-to-br from-purple-900 via-indigo-900 to-blue-900 text-white py-20">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto text-center">
-            <div className="text-6xl mb-6">🥽</div>
+            <div className="mb-6 flex justify-center">
+              <SiMeta className="w-20 h-20 text-white" />
+            </div>
             <Badge variant="secondary" className="mb-4 bg-purple-500/20 text-purple-100 border-purple-400">
               أكاديمية الميتافيرس
             </Badge>

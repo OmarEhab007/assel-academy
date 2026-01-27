@@ -1,18 +1,29 @@
 "use client";
 
 import React from "react";
+import { MicrosoftIcon, IbmIcon } from "@/components/icons/brand-icons";
+import {
+  SiApple,
+  SiAmazonwebservices,
+  SiGoogle,
+  SiMeta,
+  SiOracle,
+  SiSap,
+  SiCisco,
+  SiIntel,
+} from "react-icons/si";
 
 const partners = [
-  { name: "Apple", logo: "🍎" },
-  { name: "Microsoft", logo: "🪟" },
-  { name: "AWS", logo: "☁️" },
-  { name: "Google", logo: "🔍" },
-  { name: "Meta", logo: "Ⓜ️" },
-  { name: "IBM", logo: "💻" },
-  { name: "Oracle", logo: "🔶" },
-  { name: "SAP", logo: "📊" },
-  { name: "Cisco", logo: "🌐" },
-  { name: "Intel", logo: "🔷" },
+  { name: "Apple", icon: SiApple, color: "#000000" },
+  { name: "Microsoft", icon: MicrosoftIcon, color: "#00A4EF" },
+  { name: "AWS", icon: SiAmazonwebservices, color: "#FF9900" },
+  { name: "Google", icon: SiGoogle, color: "#4285F4" },
+  { name: "Meta", icon: SiMeta, color: "#0081FB" },
+  { name: "IBM", icon: IbmIcon, color: "#0F62FE" },
+  { name: "Oracle", icon: SiOracle, color: "#F80000" },
+  { name: "SAP", icon: SiSap, color: "#0FAAFF" },
+  { name: "Cisco", icon: SiCisco, color: "#1BA0D7" },
+  { name: "Intel", icon: SiIntel, color: "#0071C5" },
 ];
 
 export function PartnersSection() {
@@ -30,9 +41,12 @@ export function PartnersSection() {
           {[...partners, ...partners].map((partner, index) => (
             <div
               key={index}
-              className="flex items-center justify-center min-w-[150px] px-8 py-4 mx-4 bg-white rounded-lg shadow-sm hover:shadow-md transition-shadow"
+              className="flex items-center justify-center min-w-[150px] px-8 py-4 mx-4 bg-white rounded-lg shadow-sm hover:shadow-md transition-shadow group"
             >
-              <span className="text-3xl mr-3">{partner.logo}</span>
+              <partner.icon
+                className="w-8 h-8 mr-3 transition-all grayscale group-hover:grayscale-0"
+                style={{ color: partner.color }}
+              />
               <span className="font-semibold text-gray-600">{partner.name}</span>
             </div>
           ))}

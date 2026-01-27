@@ -8,11 +8,9 @@ import {
   BookOpen,
   Users,
   Award,
-  Play,
   Clock,
   Star,
   CheckCircle,
-  Globe,
   Smartphone,
   TrendingUp,
   Target,
@@ -486,7 +484,7 @@ export default function SatrPage() {
                   </div>
                   <Quote className="w-8 h-8 text-teal-200 mb-3" />
                   <p className="text-muted-foreground mb-6">
-                    "{testimonial.content}"
+                    &ldquo;{testimonial.content}&rdquo;
                   </p>
                   <div className="pt-4 border-t">
                     <div className="font-semibold">{testimonial.name}</div>

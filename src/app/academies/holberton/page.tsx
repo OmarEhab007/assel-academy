@@ -1,6 +1,15 @@
+"use client";
+
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   ArrowLeft,
   Code,
@@ -12,6 +21,14 @@ import {
   Briefcase,
 } from "lucide-react";
 import Link from "next/link";
+import {
+  SiC,
+  SiPython,
+  SiJavascript,
+  SiLinux,
+  SiGit,
+  SiDocker,
+} from "react-icons/si";
 
 const curriculum = [
   {
@@ -45,6 +62,84 @@ const stats = [
   { label: "الخريجون الموظفون", value: "92%" },
   { label: "متوسط زيادة الراتب", value: "3x" },
   { label: "الشركات الشريكة", value: "+50" },
+];
+
+const requirements = [
+  "عقلية حل المشكلات والتفكير المنطقي القوي",
+  "استعداد للتعلم الذاتي والعمل الجماعي",
+  "إجادة اللغة الإنجليزية للقراءة والكتابة",
+  "جهاز كمبيوتر محمول (Linux/Mac يفضل)",
+  "الالتزام بالدوام الكامل 9 أشهر - 40+ ساعة أسبوعياً",
+];
+
+const applicationSteps = [
+  {
+    title: "التقديم عبر الإنترنت",
+    description:
+      "املأ الاستمارة الأولية وأخبرنا لماذا تريد أن تصبح مهندس برمجيات.",
+  },
+  {
+    title: "التحديات المنطقية",
+    description:
+      "أكمل سلسلة من التحديات المنطقية والبرمجية عبر الإنترنت لتقييم القدرات الأساسية.",
+  },
+  {
+    title: "المقابلة التقنية",
+    description:
+      "مقابلة فنية لتقييم مهارات حل المشكلات والتفكير الخوارزمي.",
+  },
+  {
+    title: "مشروع القبول",
+    description:
+      "بناء مشروع برمجي صغير يثبت قدرتك على التعلم الذاتي والمثابرة.",
+  },
+  {
+    title: "القبول النهائي",
+    description:
+      "احصل على قرار القبول خلال 10 أيام وابدأ التحضير للبرنامج المكثف!",
+  },
+];
+
+const faqs = [
+  {
+    question: "هل أحتاج إلى خبرة برمجية مسبقة؟",
+    answer:
+      "لا! البرنامج مصمم للمبتدئين الأذكياء والمتحمسين. لا نتطلب خبرة برمجية، بل نبحث عن القدرة على التفكير المنطقي، حل المشكلات، والالتزام. سنعلمك كل شيء من الصفر.",
+  },
+  {
+    question: "ما معنى 'بدون رسوم دراسية'؟",
+    answer:
+      "البرنامج مجاني بالكامل - لا تدفع أي رسوم مقدماً. ننجح عندما تنجح أنت! بعد التخرج والحصول على وظيفة، تدفع نسبة صغيرة من راتبك للسنتين الأوليين فقط (Income Share Agreement). إذا لم تحصل على وظيفة، لا تدفع شيئاً.",
+  },
+  {
+    question: "كم يستغرق البرنامج؟ هل يمكنني العمل خلاله؟",
+    answer:
+      "البرنامج مكثف لمدة 9 أشهر بدوام كامل (40-60 ساعة أسبوعياً). لا يمكن الجمع مع وظيفة بدوام كامل لأن التعلم عميق ويتطلب تركيزاً كاملاً. استثمر 9 أشهر لتغيير مسارك المهني مدى الحياة!",
+  },
+  {
+    question: "ما الذي يميز Holberton عن البرامج الأخرى؟",
+    answer:
+      "التعلم القائم على المشاريع والأقران - لا محاضرات تقليدية! تتعلم بالممارسة وحل مشاكل حقيقية. تعمل مع زملائك، تراجع كود بعضكم، وتتعلم كيف يعمل المطورون في الشركات. هذا يجهزك للواقع أفضل من أي محاضرة.",
+  },
+  {
+    question: "أين يعمل الخريجون؟",
+    answer:
+      "خريجونا يعملون في أفضل شركات التقنية: شركات ناشئة، شركات سعودية كبرى، شركات عالمية، وبعضهم بدأ شركاته الخاصة. أدوار شائعة: Backend Developer, Full-Stack Engineer, DevOps Engineer, Software Engineer.",
+  },
+  {
+    question: "هل الشهادة معترف بها؟",
+    answer:
+      "Holberton School معترف بها عالمياً كبديل حديث للتعليم التقليدي. شهادتنا معتمدة دولياً والشركات تعرف جودة خريجي Holberton. المهارات العملية والمشاريع في portfolio أهم من أي شهادة أكاديمية تقليدية في سوق التقنية.",
+  },
+];
+
+const technologies = [
+  { name: "C Language", icon: SiC },
+  { name: "Python", icon: SiPython },
+  { name: "JavaScript", icon: SiJavascript },
+  { name: "Linux", icon: SiLinux },
+  { name: "Git", icon: SiGit },
+  { name: "Docker", icon: SiDocker },
 ];
 
 export default function HolbertonAcademyPage() {
@@ -93,43 +188,55 @@ export default function HolbertonAcademyPage() {
         </div>
       </section>
 
-      {/* Curriculum */}
+      {/* Curriculum with Tabs */}
       <section className="py-20 bg-white">
         <div className="container mx-auto px-4">
           <div className="text-center max-w-3xl mx-auto mb-16">
             <h2 className="text-3xl md:text-4xl font-bold mb-4">
-              منهج 9 أشهر
+              منهج 9 أشهر - ثلاث مراحل
             </h2>
             <p className="text-lg text-muted-foreground">
-              رحلة شاملة من أساسيات البرمجة إلى هندسة البرمجيات الاحترافية.
+              رحلة شاملة من أساسيات البرمجة إلى هندسة البرمجيات الاحترافية
             </p>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-6">
+          <Tabs defaultValue="phase-0" className="max-w-5xl mx-auto">
+            <TabsList className="grid w-full grid-cols-3 mb-8">
+              {curriculum.map((_, index) => (
+                <TabsTrigger key={index} value={`phase-${index}`}>
+                  المرحلة {index + 1}
+                </TabsTrigger>
+              ))}
+            </TabsList>
+
             {curriculum.map((phase, index) => (
-              <Card key={index} className="border-2 hover:border-red-500 transition-colors">
-                <CardHeader>
-                  <Badge variant="outline" className="w-fit mb-2">
-                    {phase.duration}
-                  </Badge>
-                  <CardTitle className="flex items-center gap-2">
-                    <Code className="w-5 h-5 text-red-500" />
-                    {phase.title}
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <ul className="space-y-2">
-                    {phase.topics.map((topic, i) => (
-                      <li key={i} className="flex items-center gap-2 text-muted-foreground">
-                        <div className="w-1.5 h-1.5 bg-red-500 rounded-full" />
-                        {topic}
-                      </li>
-                    ))}
-                  </ul>
-                </CardContent>
-              </Card>
+              <TabsContent key={index} value={`phase-${index}`}>
+                <Card className="border-2 border-red-200">
+                  <CardHeader>
+                    <div className="flex items-center justify-between">
+                      <CardTitle className="text-2xl flex items-center gap-2">
+                        <Code className="w-6 h-6 text-red-500" />
+                        {phase.title}
+                      </CardTitle>
+                      <Badge variant="outline" className="text-lg px-4 py-1">
+                        {phase.duration}
+                      </Badge>
+                    </div>
+                  </CardHeader>
+                  <CardContent>
+                    <ul className="space-y-3">
+                      {phase.topics.map((topic, i) => (
+                        <li key={i} className="flex items-start gap-3">
+                          <CheckCircle className="w-5 h-5 text-red-500 mt-0.5 flex-shrink-0" />
+                          <span className="text-lg">{topic}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </CardContent>
+                </Card>
+              </TabsContent>
             ))}
-          </div>
+          </Tabs>
         </div>
       </section>
 
@@ -181,6 +288,114 @@ export default function HolbertonAcademyPage() {
         </div>
       </section>
 
+      {/* Requirements & Application */}
+      <section className="py-20 bg-white">
+        <div className="container mx-auto px-4">
+          <div className="grid md:grid-cols-2 gap-12">
+            {/* Requirements */}
+            <div>
+              <h2 className="text-3xl font-bold mb-6">المتطلبات الأساسية</h2>
+              <Card>
+                <CardContent className="pt-6">
+                  <ul className="space-y-4">
+                    {requirements.map((req, index) => (
+                      <li key={index} className="flex items-start gap-3">
+                        <CheckCircle className="w-5 h-5 text-green-500 mt-0.5 flex-shrink-0" />
+                        <span>{req}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="mt-6 p-4 bg-red-50 rounded-lg">
+                    <p className="text-sm text-red-900">
+                      <strong>لا نشترط:</strong> شهادة جامعية، خبرة برمجية،
+                      أو خلفية تقنية. نبحث عن العقلية الصحيحة والالتزام القوي!
+                    </p>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+
+            {/* Application Process */}
+            <div>
+              <h2 className="text-3xl font-bold mb-6">خطوات التقديم</h2>
+              <div className="space-y-4">
+                {applicationSteps.map((step, index) => (
+                  <Card key={index} className="border-l-4 border-l-red-500">
+                    <CardContent className="pt-6">
+                      <div className="flex items-start gap-4">
+                        <div className="w-8 h-8 bg-red-500 text-white rounded-full flex items-center justify-center flex-shrink-0 font-bold">
+                          {index + 1}
+                        </div>
+                        <div>
+                          <h3 className="font-semibold text-lg mb-1">
+                            {step.title}
+                          </h3>
+                          <p className="text-muted-foreground text-sm">
+                            {step.description}
+                          </p>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Technologies */}
+      <section className="py-20 bg-slate-50">
+        <div className="container mx-auto px-4 text-center">
+          <h2 className="text-3xl font-bold mb-4">التقنيات التي ستتقنها</h2>
+          <p className="text-muted-foreground mb-12 max-w-2xl mx-auto">
+            ستتعلم لغات ومنصات وأدوات تستخدمها أفضل شركات التقنية في العالم
+          </p>
+          <div className="flex flex-wrap items-center justify-center gap-12">
+            {technologies.map((tech, index) => (
+              <div
+                key={index}
+                className="flex flex-col items-center gap-3 grayscale hover:grayscale-0 transition-all"
+              >
+                <tech.icon className="w-16 h-16" />
+                <span className="text-sm font-medium text-muted-foreground">
+                  {tech.name}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="py-20 bg-white">
+        <div className="container mx-auto px-4">
+          <div className="text-center max-w-3xl mx-auto mb-16">
+            <h2 className="text-3xl md:text-4xl font-bold mb-4">
+              الأسئلة الشائعة
+            </h2>
+            <p className="text-lg text-muted-foreground">
+              كل ما تحتاج معرفته عن أكاديمية Holberton
+            </p>
+          </div>
+
+          <div className="max-w-3xl mx-auto">
+            <Accordion type="single" collapsible className="w-full">
+              {faqs.map((faq, index) => (
+                <AccordionItem key={index} value={`item-${index}`}>
+                  <AccordionTrigger className="text-right">
+                    {faq.question}
+                  </AccordionTrigger>
+                  <AccordionContent className="text-muted-foreground">
+                    {faq.answer}
+                  </AccordionContent>
+                </AccordionItem>
+              ))}
+            </Accordion>
+          </div>
+        </div>
+      </section>
+
       {/* CTA */}
       <section className="py-20 bg-gradient-to-r from-red-600 to-red-700 text-white">
         <div className="container mx-auto px-4 text-center">
@@ -189,7 +404,7 @@ export default function HolbertonAcademyPage() {
             مستعد لتصبح مهندس برمجيات؟
           </h2>
           <p className="text-xl text-white/80 mb-8 max-w-2xl mx-auto">
-            انضم للدفعة القادمة وابدأ رحلتك لتصبح مهندس برمجيات محترف.
+            انضم للدفعة القادمة وابدأ رحلتك لتصبح مهندس برمجيات محترف
           </p>
           <div className="flex items-center justify-center gap-4 mb-8">
             <Calendar className="w-5 h-5" />

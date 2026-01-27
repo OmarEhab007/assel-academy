@@ -18,7 +18,7 @@ import {
   School,
   GraduationCap,
 } from "lucide-react";
-import { Logo, LogoMark } from "@/components/ui/logo";
+import { Logo } from "@/components/ui/logo";
 import { Button } from "@/components/ui/button";
 import {
   NavigationMenu,
