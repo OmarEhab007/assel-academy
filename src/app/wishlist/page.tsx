@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useMemo } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card";
@@ -22,7 +22,7 @@ import {
 } from "lucide-react";
 
 // Mock wishlist data (in real app, this would come from user's wishlist)
-const wishlistItems = [
+const initialWishlistItems = [
   {
     id: 1,
     type: "course",
@@ -89,29 +89,22 @@ const wishlistItems = [
 type ViewMode = "grid" | "list";
 
 export default function WishlistPage() {
+  const [wishlistItems, setWishlistItems] = useState(initialWishlistItems);
   const [searchQuery, setSearchQuery] = useState("");
   const [viewMode, setViewMode] = useState<ViewMode>("grid");
-  const [selectedItems, setSelectedItems] = useState<number[]>([]);
 
   // Filter wishlist items
-  const filteredItems = wishlistItems.filter((item) => {
+  const filteredItems = useMemo(() => {
     const query = searchQuery.toLowerCase();
-    return (
+    return wishlistItems.filter((item) =>
       item.title.toLowerCase().includes(query) ||
       item.description.toLowerCase().includes(query) ||
       item.tags.some((tag) => tag.toLowerCase().includes(query))
     );
-  });
+  }, [wishlistItems, searchQuery]);
 
   const handleRemoveFromWishlist = (id: number) => {
-    console.log("Remove from wishlist:", id);
-    // In real app, this would call API to remove item
-  };
-
-  const handleSelectItem = (id: number) => {
-    setSelectedItems((prev) =>
-      prev.includes(id) ? prev.filter((i) => i !== id) : [...prev, id]
-    );
+    setWishlistItems((prev) => prev.filter((item) => item.id !== id));
   };
 
   const handleShareWishlist = () => {
@@ -122,13 +115,16 @@ export default function WishlistPage() {
         url: window.location.href,
       });
     } else {
+      navigator.clipboard.writeText(window.location.href);
       alert("تم نسخ رابط القائمة إلى الحافظة");
     }
   };
 
-  const totalOriginalPrice = wishlistItems.reduce((sum, item) => sum + (item.originalPrice || item.price), 0);
-  const totalPrice = wishlistItems.reduce((sum, item) => sum + item.price, 0);
-  const totalSavings = totalOriginalPrice - totalPrice;
+  const { totalPrice, totalSavings } = useMemo(() => {
+    const originalPrice = wishlistItems.reduce((sum, item) => sum + (item.originalPrice || item.price), 0);
+    const price = wishlistItems.reduce((sum, item) => sum + item.price, 0);
+    return { totalPrice: price, totalSavings: originalPrice - price };
+  }, [wishlistItems]);
 
   return (
     <div className="min-h-screen bg-gray-50">

@@ -9,7 +9,6 @@ import {
   RefreshCw,
   ShoppingBag,
   Home,
-  ArrowLeft,
   HeadphonesIcon,
 } from "lucide-react";
 

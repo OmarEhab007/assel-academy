@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -9,7 +8,6 @@ import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import {
   CheckCircle2,
-  Download,
   Share2,
   Home,
   BookOpen,
@@ -21,7 +19,6 @@ import {
 } from "lucide-react";
 
 export default function CheckoutSuccessPage() {
-  const router = useRouter();
   const [orderId, setOrderId] = useState("");
   const [orderDate, setOrderDate] = useState("");
 
@@ -206,15 +203,15 @@ export default function CheckoutSuccessPage() {
           <Card className="border-2 border-green-200 hover:border-green-300 transition-colors">
             <CardContent className="pt-6 text-center">
               <div className="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-3">
-                <Download className="w-6 h-6 text-green-600" />
+                <Printer className="w-6 h-6 text-green-600" />
               </div>
-              <h3 className="font-semibold mb-2">تحميل الفاتورة</h3>
+              <h3 className="font-semibold mb-2">طباعة الفاتورة</h3>
               <p className="text-sm text-muted-foreground mb-4">
-                قم بتحميل نسخة من فاتورة الشراء للأغراض المحاسبية أو الضريبية
+                اطبع نسخة من فاتورة الشراء للأغراض المحاسبية أو الضريبية
               </p>
               <Button variant="outline" className="w-full" onClick={() => window.print()}>
-                تحميل PDF
-                <Download className="w-4 h-4 mr-2" />
+                طباعة الفاتورة
+                <Printer className="w-4 h-4 mr-2" />
               </Button>
             </CardContent>
           </Card>

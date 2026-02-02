@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useEffect } from "react";
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -23,7 +23,7 @@ import {
   Filter,
   X,
 } from "lucide-react";
-import { courses, bootcamps } from "@/data/courses";
+import { onlineCourses, bootcamps } from "@/data/courses";
 
 // Sample news data (in real app, this would come from API)
 const news = [
@@ -59,8 +59,34 @@ const news = [
 type ContentType = "all" | "courses" | "bootcamps" | "news";
 type SortOption = "relevance" | "date" | "rating" | "popularity";
 
+interface SearchResult {
+  id: number;
+  title: string;
+  type: string;
+  description?: string;
+  excerpt?: string;
+  subtitle?: string;
+  category?: string;
+  date?: string;
+  level?: string;
+  duration?: string;
+  price?: number;
+  originalPrice?: number;
+  rating?: number;
+  reviewsCount?: number;
+  studentsEnrolled?: number;
+  instructor?: { name: string; title: string; image: string };
+  tags?: string[];
+  format?: string;
+  startDate?: string;
+  isBestseller?: boolean;
+  isFeatured?: boolean;
+  image?: string;
+}
+
 export default function SearchPage() {
   const [searchQuery, setSearchQuery] = useState("");
+  const [debouncedQuery, setDebouncedQuery] = useState("");
   const [contentType, setContentType] = useState<ContentType>("all");
   const [selectedCategory, setSelectedCategory] = useState("all");
   const [selectedLevel, setSelectedLevel] = useState("all");
@@ -71,13 +97,21 @@ export default function SearchPage() {
   const [showFilters, setShowFilters] = useState(false);
   const itemsPerPage = 9;
 
+  // Debounce search query
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedQuery(searchQuery);
+    }, 300);
+    return () => clearTimeout(timer);
+  }, [searchQuery]);
+
   // Filter and search logic
   const { results, totalCount } = useMemo(() => {
-    let filteredResults: any[] = [];
+    let filteredResults: SearchResult[] = [];
 
     // Filter by content type
     if (contentType === "all" || contentType === "courses") {
-      filteredResults = [...filteredResults, ...courses.map(c => ({ ...c, type: "course" }))];
+      filteredResults = [...filteredResults, ...onlineCourses.map(c => ({ ...c, type: "course" }))];
     }
     if (contentType === "all" || contentType === "bootcamps") {
       filteredResults = [...filteredResults, ...bootcamps.map(b => ({ ...b, type: "bootcamp" }))];
@@ -87,17 +121,17 @@ export default function SearchPage() {
     }
 
     // Apply search query
-    if (searchQuery) {
-      const query = searchQuery.toLowerCase();
+    if (debouncedQuery) {
+      const query = debouncedQuery.toLowerCase();
       filteredResults = filteredResults.filter(item => {
         if (item.type === "news") {
           return item.title.toLowerCase().includes(query) ||
-                 item.excerpt.toLowerCase().includes(query) ||
-                 item.category.toLowerCase().includes(query);
+                 (item.excerpt?.toLowerCase().includes(query) ?? false) ||
+                 (item.category?.toLowerCase().includes(query) ?? false);
         }
         return item.title.toLowerCase().includes(query) ||
-               item.description.toLowerCase().includes(query) ||
-               item.tags?.some((tag: string) => tag.toLowerCase().includes(query));
+               (item.description?.toLowerCase().includes(query) ?? false) ||
+               (item.tags?.some((tag: string) => tag.toLowerCase().includes(query)) ?? false);
       });
     }
 
@@ -121,10 +155,11 @@ export default function SearchPage() {
 
       const matchesPrice = () => {
         if (selectedPrice === "all") return true;
-        if (selectedPrice === "free") return item.price === 0;
-        if (selectedPrice === "0-500") return item.price > 0 && item.price <= 500;
-        if (selectedPrice === "500-1000") return item.price > 500 && item.price <= 1000;
-        if (selectedPrice === "1000+") return item.price > 1000;
+        const price = item.price ?? 0;
+        if (selectedPrice === "free") return price === 0;
+        if (selectedPrice === "0-500") return price > 0 && price <= 500;
+        if (selectedPrice === "500-1000") return price > 500 && price <= 1000;
+        if (selectedPrice === "1000+") return price > 1000;
         return true;
       };
 
@@ -155,7 +190,7 @@ export default function SearchPage() {
       results: filteredResults,
       totalCount: filteredResults.length,
     };
-  }, [searchQuery, contentType, selectedCategory, selectedLevel, selectedDuration, selectedPrice, sortBy]);
+  }, [debouncedQuery, contentType, selectedCategory, selectedLevel, selectedDuration, selectedPrice, sortBy]);
 
   // Pagination
   const totalPages = Math.ceil(totalCount / itemsPerPage);
@@ -642,6 +677,7 @@ export default function SearchPage() {
                     <select
                       value={sortBy}
                       onChange={(e) => setSortBy(e.target.value as SortOption)}
+                      aria-label="ترتيب النتائج"
                       className="px-3 py-2 border rounded-lg text-sm bg-white focus:outline-none focus:ring-2 focus:ring-primary"
                     >
                       <option value="relevance">الصلة</option>
@@ -720,7 +756,7 @@ export default function SearchPage() {
                             // News Item
                             <div className="flex items-center gap-2 text-sm text-muted-foreground">
                               <Calendar className="w-4 h-4" />
-                              <span>{new Date(item.date).toLocaleDateString("ar-SA")}</span>
+                              <span>{item.date ? new Date(item.date).toLocaleDateString("ar-SA") : "-"}</span>
                             </div>
                           ) : (
                             // Course/Bootcamp Item

@@ -3,13 +3,10 @@
 import React, { useState, useMemo } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
+import { Card, CardContent } from "@/components/ui/card";
 import {
   ArrowLeft,
   X,
-  CheckCircle2,
-  XCircle,
   TrendingUp,
   Clock,
   Users,
@@ -165,7 +162,6 @@ const availableCourses = [
 
 export default function ComparePage() {
   const [selectedCourses, setSelectedCourses] = useState<number[]>([]);
-  const [showAddModal, setShowAddModal] = useState(false);
 
   const selectedCoursesData = useMemo(() => {
     return availableCourses.filter((c) => selectedCourses.includes(c.id));
@@ -185,15 +181,14 @@ export default function ComparePage() {
     setSelectedCourses(selectedCourses.filter((c) => c !== id));
   };
 
-  const FeatureCheck = ({ value }: { value: boolean }) => (
-    <div className="flex justify-center">
-      {value ? (
-        <CheckCircle2 className="w-6 h-6 text-green-600" />
-      ) : (
-        <XCircle className="w-6 h-6 text-gray-300" />
-      )}
-    </div>
-  );
+  const getGridCols = (count: number) => {
+    const cols: Record<number, string> = {
+      2: "grid-cols-2",
+      3: "grid-cols-3",
+      4: "grid-cols-4",
+    };
+    return cols[count] || "grid-cols-2";
+  };
 
   const ComparisonRow = ({
     label,
@@ -203,10 +198,10 @@ export default function ComparePage() {
   }: {
     label: string;
     icon?: React.ElementType;
-    values: any[];
+    values: (string | number | boolean)[];
     isPrice?: boolean;
   }) => (
-    <div className={`grid grid-cols-${selectedCourses.length + 1} gap-4 py-4 border-b last:border-0`}>
+    <div className={`grid ${getGridCols(selectedCourses.length + 1)} gap-4 py-4 border-b last:border-0`}>
       <div className="flex items-center gap-2 text-sm font-medium text-muted-foreground">
         {Icon && <Icon className="w-4 h-4" />}
         {label}
@@ -297,13 +292,14 @@ export default function ComparePage() {
             <div className="bg-white rounded-xl shadow-sm border overflow-hidden">
               {/* Header - Course Cards */}
               <div
-                className={`grid grid-cols-${selectedCourses.length + 1} gap-4 p-6 bg-gray-50 border-b`}
+                className={`grid ${getGridCols(selectedCourses.length + 1)} gap-4 p-6 bg-gray-50 border-b`}
               >
                 <div></div>
-                {selectedCoursesData.map((course, index) => (
+                {selectedCoursesData.map((course) => (
                   <div key={course.id} className="relative">
                     <button
                       onClick={() => handleRemoveCourse(course.id)}
+                      aria-label={`إزالة ${course.title} من المقارنة`}
                       className="absolute -top-2 -right-2 w-6 h-6 bg-red-500 text-white rounded-full flex items-center justify-center hover:bg-red-600 transition-colors"
                     >
                       <X className="w-4 h-4" />
@@ -427,10 +423,10 @@ export default function ComparePage() {
               <div className="p-6 bg-gray-50">
                 <h3 className="font-bold mb-4">المواضيع المشمولة</h3>
                 <div
-                  className={`grid grid-cols-${selectedCourses.length + 1} gap-4`}
+                  className={`grid ${getGridCols(selectedCourses.length + 1)} gap-4`}
                 >
                   <div></div>
-                  {selectedCoursesData.map((course, courseIndex) => (
+                  {selectedCoursesData.map((course) => (
                     <div key={course.id} className="space-y-2">
                       {course.topics.map((topic, topicIndex) => (
                         <div key={topicIndex} className="text-sm">

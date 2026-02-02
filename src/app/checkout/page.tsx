@@ -15,9 +15,7 @@ import {
   Apple,
   CheckCircle2,
   Loader2,
-  AlertCircle,
   X,
-  MapPin,
   Clock,
   Calendar,
 } from "lucide-react";
@@ -98,9 +96,24 @@ export default function CheckoutPage() {
       return;
     }
 
-    if (selectedPayment === "card" && (!cardDetails.cardNumber || !cardDetails.cvv)) {
-      alert("يرجى إدخال تفاصيل البطاقة");
-      return;
+    if (selectedPayment === "card") {
+      const cardNum = cardDetails.cardNumber.replace(/\s/g, "");
+      if (!cardNum || cardNum.length < 13 || cardNum.length > 19) {
+        alert("يرجى إدخال رقم بطاقة صالح");
+        return;
+      }
+      if (!cardDetails.cvv || cardDetails.cvv.length < 3) {
+        alert("يرجى إدخال رمز CVV صالح");
+        return;
+      }
+      if (!cardDetails.expiryMonth || !cardDetails.expiryYear) {
+        alert("يرجى إدخال تاريخ انتهاء البطاقة");
+        return;
+      }
+      if (!cardDetails.name.trim()) {
+        alert("يرجى إدخال الاسم على البطاقة");
+        return;
+      }
     }
 
     setIsProcessing(true);
@@ -217,9 +230,13 @@ export default function CheckoutPage() {
                           <Input
                             placeholder="1234 5678 9012 3456"
                             value={cardDetails.cardNumber}
-                            onChange={(e) =>
-                              setCardDetails({ ...cardDetails, cardNumber: e.target.value })
-                            }
+                            onChange={(e) => {
+                              const value = e.target.value.replace(/[^0-9\s]/g, "");
+                              const formatted = value.replace(/\s/g, "").replace(/(.{4})/g, "$1 ").trim();
+                              setCardDetails({ ...cardDetails, cardNumber: formatted });
+                            }}
+                            inputMode="numeric"
+                            autoComplete="cc-number"
                             maxLength={19}
                           />
                         </div>
@@ -231,6 +248,7 @@ export default function CheckoutPage() {
                             onChange={(e) =>
                               setCardDetails({ ...cardDetails, name: e.target.value })
                             }
+                            autoComplete="cc-name"
                           />
                         </div>
                         <div className="grid grid-cols-2 gap-4">
@@ -240,17 +258,25 @@ export default function CheckoutPage() {
                               <Input
                                 placeholder="MM"
                                 value={cardDetails.expiryMonth}
-                                onChange={(e) =>
-                                  setCardDetails({ ...cardDetails, expiryMonth: e.target.value })
-                                }
+                                onChange={(e) => {
+                                  const value = e.target.value.replace(/[^0-9]/g, "");
+                                  if (value === "" || (parseInt(value) >= 0 && parseInt(value) <= 12)) {
+                                    setCardDetails({ ...cardDetails, expiryMonth: value });
+                                  }
+                                }}
+                                inputMode="numeric"
+                                autoComplete="cc-exp-month"
                                 maxLength={2}
                               />
                               <Input
                                 placeholder="YY"
                                 value={cardDetails.expiryYear}
-                                onChange={(e) =>
-                                  setCardDetails({ ...cardDetails, expiryYear: e.target.value })
-                                }
+                                onChange={(e) => {
+                                  const value = e.target.value.replace(/[^0-9]/g, "");
+                                  setCardDetails({ ...cardDetails, expiryYear: value });
+                                }}
+                                inputMode="numeric"
+                                autoComplete="cc-exp-year"
                                 maxLength={2}
                               />
                             </div>
@@ -259,10 +285,14 @@ export default function CheckoutPage() {
                             <label className="text-sm font-medium mb-2 block">CVV</label>
                             <Input
                               placeholder="123"
+                              type="password"
                               value={cardDetails.cvv}
-                              onChange={(e) =>
-                                setCardDetails({ ...cardDetails, cvv: e.target.value })
-                              }
+                              onChange={(e) => {
+                                const value = e.target.value.replace(/[^0-9]/g, "");
+                                setCardDetails({ ...cardDetails, cvv: value });
+                              }}
+                              inputMode="numeric"
+                              autoComplete="cc-csc"
                               maxLength={4}
                             />
                           </div>

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { useParams, useRouter } from "next/navigation";
+import { useParams } from "next/navigation";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -12,6 +12,7 @@ import {
   Lock,
   CheckCircle,
   ArrowLeft,
+  ArrowRight,
   Eye,
   EyeOff,
   Loader2,
@@ -21,7 +22,6 @@ import {
 
 export default function ResetPasswordPage() {
   const params = useParams();
-  const router = useRouter();
   const token = params.token as string;
 
   const [showPassword, setShowPassword] = useState(false);
@@ -63,13 +63,12 @@ export default function ResetPasswordPage() {
   };
 
   useEffect(() => {
-    // Validate token (placeholder for actual API call)
+    // TODO: Replace with server-side token validation via API endpoint
+    // e.g. const res = await fetch(`/api/auth/validate-reset-token`, { method: 'POST', body: JSON.stringify({ token }) });
     const validateToken = async () => {
-      // Simulate token validation
       await new Promise((resolve) => setTimeout(resolve, 500));
 
-      // For demo, assume token is valid unless it's "invalid"
-      if (token === "invalid") {
+      if (!token || token === "invalid") {
         setTokenValid(false);
         setError("رابط إعادة التعيين منتهي الصلاحية أو غير صالح");
       }
@@ -97,7 +96,6 @@ export default function ResetPasswordPage() {
     // Simulate API call
     await new Promise((resolve) => setTimeout(resolve, 2000));
 
-    console.log("Password reset with token:", token);
     setIsSubmitting(false);
     setIsSuccess(true);
   };

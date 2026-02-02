@@ -5,7 +5,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { GraduationCap, Mail, ArrowLeft, CheckCircle, Loader2 } from "lucide-react";
+import { GraduationCap, Mail, ArrowLeft, ArrowRight, CheckCircle, Loader2 } from "lucide-react";
 
 export default function ForgotPasswordPage() {
   const [email, setEmail] = useState("");
@@ -21,7 +21,6 @@ export default function ForgotPasswordPage() {
     // Simulate API call
     await new Promise((resolve) => setTimeout(resolve, 2000));
 
-    console.log("Password reset requested for:", email);
     setIsSubmitting(false);
     setIsSuccess(true);
 

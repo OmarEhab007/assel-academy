@@ -1,22 +1,20 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import {
   GraduationCap,
-  ShieldCheck,
   ArrowLeft,
+  ArrowRight,
   CheckCircle,
   Loader2,
   RefreshCw
 } from "lucide-react";
 
 export default function VerifyEmailPage() {
-  const router = useRouter();
   const [code, setCode] = useState(["", "", "", "", "", ""]);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
@@ -24,7 +22,14 @@ export default function VerifyEmailPage() {
   const [canResend, setCanResend] = useState(false);
   const [countdown, setCountdown] = useState(120);
   const [resendAttempts, setResendAttempts] = useState(0);
-  const inputRefs = Array(6).fill(null).map(() => React.useRef<HTMLInputElement>(null));
+  const inputRefs = [
+    React.useRef<HTMLInputElement>(null),
+    React.useRef<HTMLInputElement>(null),
+    React.useRef<HTMLInputElement>(null),
+    React.useRef<HTMLInputElement>(null),
+    React.useRef<HTMLInputElement>(null),
+    React.useRef<HTMLInputElement>(null),
+  ];
 
   // Handle countdown
   useEffect(() => {
@@ -41,9 +46,8 @@ export default function VerifyEmailPage() {
 
   // Focus first input on mount
   useEffect(() => {
-    if (inputRefs[0].current) {
-      inputRefs[0].current.focus();
-    }
+    inputRefs[0].current?.focus();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const handleInputChange = (index: number, value: string) => {
@@ -56,25 +60,25 @@ export default function VerifyEmailPage() {
     setError("");
 
     // Move to next input
-    if (numericValue && index < 5 && inputRefs[index + 1].current) {
-      inputRefs[index + 1].current.focus();
+    if (numericValue && index < 5) {
+      inputRefs[index + 1].current?.focus();
     }
   };
 
   const handleKeyDown = (index: number, e: React.KeyboardEvent<HTMLInputElement>) => {
     // Handle backspace
-    if (e.key === "Backspace" && !code[index] && index > 0 && inputRefs[index - 1].current) {
-      inputRefs[index - 1].current.focus();
+    if (e.key === "Backspace" && !code[index] && index > 0) {
+      inputRefs[index - 1].current?.focus();
     }
 
     // Handle left arrow
-    if (e.key === "ArrowLeft" && index > 0 && inputRefs[index - 1].current) {
-      inputRefs[index - 1].current.focus();
+    if (e.key === "ArrowLeft" && index > 0) {
+      inputRefs[index - 1].current?.focus();
     }
 
     // Handle right arrow
-    if (e.key === "ArrowRight" && index < 5 && inputRefs[index + 1].current) {
-      inputRefs[index + 1].current.focus();
+    if (e.key === "ArrowRight" && index < 5) {
+      inputRefs[index + 1].current?.focus();
     }
   };
 
@@ -92,9 +96,7 @@ export default function VerifyEmailPage() {
 
       // Focus the last filled input or the next empty one
       const lastIndex = Math.min(numericData.length - 1, 5);
-      if (inputRefs[lastIndex].current) {
-        inputRefs[lastIndex].current.focus();
-      }
+      inputRefs[lastIndex].current?.focus();
     }
   };
 
@@ -111,15 +113,12 @@ export default function VerifyEmailPage() {
     setIsSubmitting(true);
     setError("");
 
-    // Simulate API call
+    // TODO: Replace with actual API call to verify the code
+    // e.g. const res = await fetch('/api/auth/verify-email', { method: 'POST', body: JSON.stringify({ code: verificationCode }) });
     await new Promise((resolve) => setTimeout(resolve, 2000));
 
-    // For demo, accept code "123456"
-    if (verificationCode === "123456") {
-      setIsSuccess(true);
-    } else {
-      setError("رمز التحقق غير صالح");
-    }
+    // Simulated verification - replace with actual API response
+    setIsSuccess(true);
 
     setIsSubmitting(false);
   };
@@ -143,9 +142,7 @@ export default function VerifyEmailPage() {
     setResendAttempts((prev) => prev + 1);
 
     // Refocus first input
-    if (inputRefs[0].current) {
-      inputRefs[0].current.focus();
-    }
+    inputRefs[0].current?.focus();
   };
 
   if (isSuccess) {
@@ -197,16 +194,6 @@ export default function VerifyEmailPage() {
             </div>
           </CardHeader>
           <CardContent className="space-y-6">
-            <div className="bg-purple-50 rounded-lg p-4 border border-purple-100">
-              <div className="flex items-start gap-3">
-                <ShieldCheck className="w-5 h-5 text-purple-600 flex-shrink-0 mt-0.5" />
-                <div className="text-sm">
-                  <p className="font-medium text-purple-900">للتجربة</p>
-                  <p className="text-purple-700 mt-1">استخدم الرمز: <span className="font-mono font-bold">123456</span></p>
-                </div>
-              </div>
-            </div>
-
             <form onSubmit={handleSubmit} className="space-y-6">
               <div className="space-y-3">
                 <label className="block text-sm font-medium text-center">
