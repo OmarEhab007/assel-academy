@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git checkout:*)",
+      "Bash(git add:*)",
+      "Bash(git commit -m \"$\\(cat <<''EOF''\nfix: resolve hydration errors with date formatting\n\nFixed hydration mismatches caused by toLocaleDateString producing different\noutputs between server and client environments. Added suppressHydrationWarning\nto all date elements to allow React to use the correct client-side formatted\ndates after hydration.\n\nAlso updated NavigationMenuLink usage in header to use asChild instead of\nlegacyBehavior for better compatibility with Next.js 15.\n\nCo-Authored-By: Claude Sonnet 4.5 <noreply@anthropic.com>\nEOF\n\\)\")",
+      "Bash(git push:*)"
+    ]
+  }
+}

@@ -25,6 +25,18 @@ export const metadata: Metadata = {
     type: "website",
     locale: "ar_SA",
     siteName: "أكاديمية أصيل",
+    images: [
+      {
+        url: "/banner.png",
+        width: 1200,
+        height: 630,
+        alt: "أكاديمية أصيل",
+      },
+    ],
+  },
+  icons: {
+    icon: "/icon.png",
+    apple: "/apple-icon.png",
   },
 };
 

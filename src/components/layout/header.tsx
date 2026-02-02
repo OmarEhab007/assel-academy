@@ -150,7 +150,7 @@ export function Header() {
         <div className="flex h-16 items-center justify-between">
           {/* Logo */}
           <Link href="/" className="flex items-center">
-            <Logo size="md" />
+            <Logo size="xl" />
           </Link>
 
           {/* Desktop Navigation */}
