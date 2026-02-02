@@ -279,7 +279,7 @@ export default function CoursesPage() {
               <div className="flex-1">
                 <p className="text-sm font-semibold text-green-900">مكتملة</p>
                 <p className="text-xs text-green-700">
-                  أكملت في {new Date(course.completedDate).toLocaleDateString('ar-SA')}
+                  أكملت في <span suppressHydrationWarning>{new Date(course.completedDate).toLocaleDateString('ar-SA')}</span>
                 </p>
               </div>
             </div>

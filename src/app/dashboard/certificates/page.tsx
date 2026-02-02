@@ -213,7 +213,7 @@ export default function CertificatesPage() {
                     </div>
                     <div className="flex items-center justify-between">
                       <span className="text-purple-100">تاريخ الإصدار:</span>
-                      <span className="font-semibold">
+                      <span className="font-semibold" suppressHydrationWarning>
                         {new Date(cert.issueDate).toLocaleDateString('ar-SA', {
                           year: 'numeric',
                           month: 'long',

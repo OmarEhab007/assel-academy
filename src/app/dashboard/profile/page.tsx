@@ -315,10 +315,10 @@ export default function ProfilePage() {
               <div className="flex items-center justify-between pt-4 border-t">
                 <div className="text-sm text-muted-foreground">
                   <Calendar className="w-4 h-4 inline ml-1" />
-                  عضو منذ {new Date(formData.joinDate).toLocaleDateString('ar-SA', {
+                  عضو منذ <span suppressHydrationWarning>{new Date(formData.joinDate).toLocaleDateString('ar-SA', {
                     year: 'numeric',
                     month: 'long'
-                  })}
+                  })}</span>
                 </div>
                 <Button
                   onClick={handleSaveProfile}

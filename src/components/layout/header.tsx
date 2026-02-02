@@ -157,17 +157,16 @@ export function Header() {
           <NavigationMenu className="hidden lg:flex" dir="rtl">
             <NavigationMenuList className="gap-1">
               <NavigationMenuItem>
-                <Link href="/" legacyBehavior passHref>
-                  <NavigationMenuLink
-                    className={cn(
-                      navigationMenuTriggerStyle(),
-                      "text-sm font-medium",
-                      isActive("/") && pathname === "/" && "bg-accent text-primary"
-                    )}
-                  >
-                    الرئيسية
-                  </NavigationMenuLink>
-                </Link>
+                <NavigationMenuLink
+                  asChild
+                  className={cn(
+                    navigationMenuTriggerStyle(),
+                    "text-sm font-medium",
+                    isActive("/") && pathname === "/" && "bg-accent text-primary"
+                  )}
+                >
+                  <Link href="/">الرئيسية</Link>
+                </NavigationMenuLink>
               </NavigationMenuItem>
 
               <NavigationMenuItem>
@@ -246,32 +245,32 @@ export function Header() {
               </NavigationMenuItem>
 
               <NavigationMenuItem>
-                <Link href="/bootcamps" legacyBehavior passHref>
-                  <NavigationMenuLink
-                    className={cn(
-                      navigationMenuTriggerStyle(),
-                      "text-sm font-medium",
-                      isActive("/bootcamps") && "bg-accent text-primary"
-                    )}
-                  >
-                    المعسكرات
-                  </NavigationMenuLink>
-                </Link>
+                <NavigationMenuLink
+                  asChild
+                  className={cn(
+                    navigationMenuTriggerStyle(),
+                    "text-sm font-medium",
+                    isActive("/bootcamps") && "bg-accent text-primary"
+                  )}
+                >
+                  <Link href="/bootcamps">المعسكرات</Link>
+                </NavigationMenuLink>
               </NavigationMenuItem>
 
               <NavigationMenuItem>
-                <Link href="/schools" legacyBehavior passHref>
-                  <NavigationMenuLink
-                    className={cn(
-                      navigationMenuTriggerStyle(),
-                      "text-sm font-medium",
-                      isActive("/schools") && "bg-accent text-primary"
-                    )}
-                  >
+                <NavigationMenuLink
+                  asChild
+                  className={cn(
+                    navigationMenuTriggerStyle(),
+                    "text-sm font-medium",
+                    isActive("/schools") && "bg-accent text-primary"
+                  )}
+                >
+                  <Link href="/schools">
                     <School className="w-4 h-4 ml-1" />
                     مدارس أصيل
-                  </NavigationMenuLink>
-                </Link>
+                  </Link>
+                </NavigationMenuLink>
               </NavigationMenuItem>
             </NavigationMenuList>
           </NavigationMenu>
