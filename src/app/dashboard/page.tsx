@@ -341,11 +341,13 @@ export default function DashboardPage() {
                     <div className="flex flex-wrap items-center gap-4 text-xs text-muted-foreground">
                       <div className="flex items-center gap-1">
                         <Calendar className="w-3 h-3" />
-                        {new Date(session.date).toLocaleDateString('ar-SA', {
-                          weekday: 'long',
-                          month: 'long',
-                          day: 'numeric'
-                        })}
+                        <span suppressHydrationWarning>
+                          {new Date(session.date).toLocaleDateString('ar-SA', {
+                            weekday: 'long',
+                            month: 'long',
+                            day: 'numeric'
+                          })}
+                        </span>
                       </div>
                       <div className="flex items-center gap-1">
                         <Clock className="w-3 h-3" />
